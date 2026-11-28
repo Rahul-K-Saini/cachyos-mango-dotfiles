@@ -34,7 +34,7 @@ pick_wallpaper() {
     printf '%s\n' "${CHOSEN}" > "${STATE_FILE}"
 
     pkill -x swaybg || true
-    mmsg dispatch spawn,/home/rahul/.config/mango/scripts/start-wall.sh >/dev/null
+    mmsg dispatch "spawn,/home/rahul/.config/mango/scripts/start-wall.sh keep" >/dev/null
 }
 
 pick_theme() {

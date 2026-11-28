@@ -6,13 +6,13 @@
 }
 
 window {
-    background-color: rgba(15, 17, 26, 0.60);
+    background-color: transparent;
 }
 
 button {
-    color: #c0caf5;
-    background-color: rgba(26, 27, 38, 0.92);
-    border: 2px solid rgba(65, 72, 104, 0.7);
+    color: #e6e8f0;
+    background-color: rgba(20, 16, 15, 0.90);
+    border: 2px solid rgba(203, 99, 79, 0.50);
     border-radius: 12px;
     background-repeat: no-repeat;
     background-position: center 38%;
@@ -28,54 +28,13 @@ button:hover {
     background-size: 34%;
     margin: 4px;
     outline-style: none;
+    background-color: rgba(203, 99, 79, 0.26);
+    border-color: #cb9e4f;
+    color: #ffffff;
 }
 
-#hibernate {
-    background-image: image(url("/usr/share/wlogout/icons/hibernate.png"));
-}
-#hibernate:hover,
-#hibernate:focus {
-    background-color: rgba(187, 154, 247, 0.16);
-    border-color: #bb9af7;
-    color: #bb9af7;
-}
-
-#suspend {
-    background-image: image(url("/usr/share/wlogout/icons/suspend.png"));
-}
-#suspend:hover,
-#suspend:focus {
-    background-color: rgba(122, 162, 247, 0.16);
-    border-color: #7aa2f7;
-    color: #7aa2f7;
-}
-
-#reboot {
-    background-image: image(url("/usr/share/wlogout/icons/reboot.png"));
-}
-#reboot:hover,
-#reboot:focus {
-    background-color: rgba(224, 175, 104, 0.16);
-    border-color: #e0af68;
-    color: #e0af68;
-}
-
-#shutdown {
-    background-image: image(url("/usr/share/wlogout/icons/shutdown.png"));
-}
-#shutdown:hover,
-#shutdown:focus {
-    background-color: rgba(247, 118, 142, 0.18);
-    border-color: #f7768e;
-    color: #f7768e;
-}
-
-#logout {
-    background-image: image(url("/usr/share/wlogout/icons/logout.png"));
-}
-#logout:hover,
-#logout:focus {
-    background-color: rgba(125, 207, 255, 0.16);
-    border-color: #7dcfff;
-    color: #7dcfff;
-}
+#hibernate { background-image: image(url("/usr/share/wlogout/icons/hibernate.png")); }
+#suspend   { background-image: image(url("/usr/share/wlogout/icons/suspend.png")); }
+#reboot    { background-image: image(url("/usr/share/wlogout/icons/reboot.png")); }
+#shutdown  { background-image: image(url("/usr/share/wlogout/icons/shutdown.png")); }
+#logout    { background-image: image(url("/usr/share/wlogout/icons/logout.png")); }

@@ -15,6 +15,7 @@ WAYBAR_DIR = HOME / ".config/waybar"
 FUZZEL_INI = HOME / ".config/fuzzel/fuzzel.ini"
 MAKO_CFG = HOME / ".config/mako/config"
 FOOT_INI = HOME / ".config/foot/foot.ini"
+WLOGOUT_CSS = HOME / ".config/wlogout/style.css"
 WALL_STATE = MANGO_DIR / "current-wallpaper"
 
 PRESETS = {
@@ -204,7 +205,52 @@ default-timeout=0
     foot_text = re.sub(r"^selection-background=.*$", f"selection-background={p['foot_sel']}", foot_text, flags=re.M)
     FOOT_INI.write_text(foot_text, encoding="utf-8")
 
-    # 6. Reload MangoWM, Mako, and Waybar cleanly
+    # 6. Wlogout (transparent backdrop + theme-matched cards)
+    br, bg_g, bb = hex_to_rgb(p["bg"])
+    ar, ag, ab = hex_to_rgb(p["accent"])
+    WLOGOUT_CSS.write_text(f"""* {{
+    background-image: none;
+    box-shadow: none;
+    font-family: "FiraCode Nerd Font", monospace;
+    font-size: 13px;
+}}
+
+window {{
+    background-color: transparent;
+}}
+
+button {{
+    color: {p['fg']};
+    background-color: rgba({br}, {bg_g}, {bb}, 0.90);
+    border: 2px solid rgba({ar}, {ag}, {ab}, 0.50);
+    border-radius: 12px;
+    background-repeat: no-repeat;
+    background-position: center 38%;
+    background-size: 28%;
+    margin: 10px;
+    padding-top: 86px;
+    transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}}
+
+button:focus,
+button:active,
+button:hover {{
+    background-size: 34%;
+    margin: 4px;
+    outline-style: none;
+    background-color: rgba({ar}, {ag}, {ab}, 0.26);
+    border-color: {p['accent2']};
+    color: #ffffff;
+}}
+
+#hibernate {{ background-image: image(url("/usr/share/wlogout/icons/hibernate.png")); }}
+#suspend   {{ background-image: image(url("/usr/share/wlogout/icons/suspend.png")); }}
+#reboot    {{ background-image: image(url("/usr/share/wlogout/icons/reboot.png")); }}
+#shutdown  {{ background-image: image(url("/usr/share/wlogout/icons/shutdown.png")); }}
+#logout    {{ background-image: image(url("/usr/share/wlogout/icons/logout.png")); }}
+""", encoding="utf-8")
+
+    # 7. Reload MangoWM, Mako, and Waybar cleanly
     subprocess.run(["mmsg", "dispatch", "reload_config"], check=False, stdout=subprocess.DEVNULL)
     subprocess.run(["makoctl", "reload"], check=False, stdout=subprocess.DEVNULL)
     subprocess.run(["pkill", "-x", "waybar"], check=False)
