@@ -1,0 +1,183 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 34,
+  "margin-top": 8,
+  "margin-left": 10,
+  "margin-right": 10,
+  "spacing": 2,
+
+  "modules-left": [
+    "custom/arch",
+    "custom/sep",
+    "mango/workspaces",
+    "custom/layout",
+    "custom/sep",
+    "pulseaudio#mic",
+    "pulseaudio#audio",
+    "custom/sep",
+    "cpu",
+    "memory"
+  ],
+  "modules-center": [
+    "clock"
+  ],
+  "modules-right": [
+    "network",
+    "temperature",
+    "battery",
+    "custom/sep",
+    "mpris",
+    "tray",
+    "custom/power"
+  ],
+
+  "custom/arch": {
+    "format": "",
+    "tooltip": true,
+    "tooltip-format": "Apps (L-click: Fuzzel · R-click: btop)",
+    "on-click": "fuzzel",
+    "on-click-right": "footclient btop"
+  },
+
+  "mango/workspaces": {
+    "format": "{index}",
+    "on-click": "activate",
+    "on-click-right": "toggle",
+    "hide-empty": false,
+    "current-only": false,
+    "overview-label": "OVERVIEW"
+  },
+
+  "custom/layout": {
+    "exec": "/home/rahul/.config/waybar/scripts/mango-layout.sh",
+    "return-type": "json",
+    "on-click": "/home/rahul/.config/mango/scripts/layout-cycle.sh next",
+    "on-click-right": "/home/rahul/.config/mango/scripts/layout-cycle.sh prev"
+  },
+
+  "tray": {
+    "icon-size": 15,
+    "spacing": 10
+  },
+
+  "clock": {
+    "locale": "C",
+    "format": "󰥔 {:%H:%M:%S}",
+    "format-alt": "󰃭 {:%d/%m/%Y}",
+    "interval": 1,
+    "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
+    "calendar": {
+      "mode": "month",
+      "format": {
+        "today": "<span color='#7aa2f7'><b><u>{}</u></b></span>"
+      }
+    }
+  },
+
+  "cpu": {
+    "format": "󰍛 {usage}%",
+    "tooltip": false,
+    "interval": 2,
+    "on-click": "footclient btop"
+  },
+
+  "memory": {
+    "format": "󰾅 {used:.1f}GB",
+    "tooltip-format": "RAM: {used:0.2f} / {total:0.2f} GiB\nSwap: {swapUsed:0.2f} / {swapTotal:0.2f} GiB",
+    "interval": 5,
+    "on-click": "footclient btop"
+  },
+
+  "temperature": {
+    "interval": 5,
+    "critical-threshold": 80,
+    "format": "{icon} {temperatureC}°C",
+    "format-icons": ["", "", ""],
+    "tooltip": false
+  },
+
+  "battery": {
+    "states": {
+      "good": 95,
+      "warning": 30,
+      "critical": 15
+    },
+    "format": "{icon} {capacity}%",
+    "format-charging": "󰂄 {capacity}%",
+    "format-plugged": "󰚥 {capacity}%",
+    "format-alt": "{icon} {time}",
+    "format-time": "{H}h{M}m",
+    "format-icons": ["󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"]
+  },
+
+  "network": {
+    "format-wifi": "󰤨 {essid}",
+    "format-ethernet": "󰈀 {ifname}",
+    "format-disconnected": "󰤭 Offline",
+    "tooltip-format": "{ipaddr} — {bandwidthUpBits} ↑ {bandwidthDownBits} ↓",
+    "interval": 5,
+    "on-click": "/home/rahul/.config/mango/scripts/wifi-menu.sh"
+  },
+
+  "pulseaudio#audio": {
+    "format": "{icon} {volume}%",
+    "tooltip": false,
+    "format-muted": "󰝟 Muted",
+    "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+    "on-scroll-up": "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 2%+",
+    "on-scroll-down": "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 2%-",
+    "on-click-right": "pavucontrol",
+    "format-icons": {
+      "headphone": "󰋋",
+      "headset": "󰋎",
+      "default": ["󰕿", "󰖀", "󰕾"]
+    }
+  },
+
+  "pulseaudio#mic": {
+    "format": "{format_source}",
+    "format-source": "󰍬 On",
+    "format-source-muted": "󰍭 Off",
+    "on-click": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle",
+    "on-click-right": "pavucontrol",
+    "tooltip": false
+  },
+
+  "custom/sep": {
+    "format": "",
+    "interval": 0,
+    "tooltip": false
+  },
+
+  "mpris": {
+    "format": "{player_icon} {artist} - {title}",
+    "format-paused": "{status_icon} {artist} - {title}",
+    "on-click": "playerctl play-pause",
+    "on-click-middle": "playerctl previous",
+    "on-click-right": "playerctl next",
+    "player-icons": {
+      "default": "▶",
+      "spotify": "󰓇",
+      "firefox": "󰈹",
+      "librewolf": "󰈹",
+      "chromium": ""
+    },
+    "status-icons": {
+      "playing": "󰐊",
+      "paused": "󰏤",
+      "stopped": "󰓛"
+    },
+    "max-length": 36,
+    "tooltip-format": "{player} : {artist} - {title}"
+  },
+
+  "custom/power": {
+    "format": "⏻",
+    "tooltip": true,
+    "tooltip-format": "Power Menu (Super + Esc)",
+    "on-click": "/home/rahul/.config/mango/scripts/power-menu.sh",
+    "on-click-right": "systemctl hibernate",
+    "on-click-middle": "systemctl reboot"
+  }
+}

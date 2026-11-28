@@ -1,0 +1,15 @@
+font=FiraCode Nerd Font 10
+background-color=#140f0fee
+text-color=#e6e8f0
+border-color=#d2665c
+border-size=1
+border-radius=6
+padding=10
+margin=10
+width=320
+default-timeout=4000
+max-visible=3
+
+[urgency=high]
+border-color=#f7768e
+default-timeout=0

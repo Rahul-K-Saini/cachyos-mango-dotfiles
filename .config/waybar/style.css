@@ -1,0 +1,194 @@
+/* Victoria-inspired Waybar — 3 floating islands, FiraCode Nerd Font */
+@import "colors.css";
+
+@define-color surface alpha(@background, 0.94);
+@define-color accent mix(@color5, @foreground, 0.25);
+@define-color subtle mix(@background, @foreground, 0.48);
+@define-color outline alpha(@foreground, 0.13);
+
+* {
+    font-family: "FiraCode Nerd Font", monospace;
+    font-size: 12px;
+    font-weight: 500;
+    min-height: 0;
+    border: none;
+    text-shadow: none;
+    box-shadow: none;
+}
+
+window#waybar {
+    background: transparent;
+    color: @foreground;
+}
+
+window#waybar.hidden {
+    opacity: 0;
+}
+
+.modules-left,
+.modules-center,
+.modules-right {
+    background: @surface;
+    border: 1px solid @outline;
+    border-radius: 12px;
+    padding: 3px 6px;
+}
+
+tooltip {
+    background: @background;
+    color: @foreground;
+    border: 1px solid @accent;
+    border-radius: 10px;
+}
+
+tooltip label {
+    padding: 6px;
+}
+
+#custom-arch {
+    font-size: 15px;
+    color: @color6;
+    padding: 0 9px 0 7px;
+    border-radius: 8px;
+    transition: background-color 160ms ease, color 160ms ease;
+}
+
+#custom-arch:hover {
+    background: alpha(@accent, 0.20);
+    color: @foreground;
+}
+
+#workspaces {
+    padding: 0 2px;
+}
+
+#workspaces button {
+    padding: 0 6px;
+    min-width: 20px;
+    color: @foreground;
+    background: transparent;
+    border-radius: 8px;
+    margin: 0 2px;
+    transition: background-color 160ms ease, color 160ms ease;
+}
+
+#workspaces button.empty:not(.active) {
+    color: alpha(#888888, 0.65);
+    font-weight: normal;
+}
+
+/* Occupied tags: bold emphasized number */
+#workspaces button:not(.empty):not(.active):not(.urgent) {
+    color: mix(@foreground, #ffffff, 0.75);
+    background: transparent;
+    font-weight: 900;
+    font-size: 14px;
+    box-shadow: none;
+}
+
+#workspaces button.active {
+    color: @background;
+    background: @accent;
+    font-weight: bold;
+}
+
+#workspaces button:hover {
+    background: alpha(@accent, 0.22);
+    color: @foreground;
+}
+
+#workspaces button.active:hover {
+    background: @accent;
+    color: @background;
+}
+
+#workspaces button.urgent {
+    color: @background;
+    background: @color1;
+}
+
+#custom-layout,
+#cpu,
+#memory,
+#temperature,
+#network,
+#battery,
+#pulseaudio,
+#mpris,
+#clock,
+#tray,
+#custom-power {
+    padding: 0 8px;
+    color: @foreground;
+    border-radius: 8px;
+    transition: background-color 160ms ease, color 160ms ease;
+}
+
+#custom-layout {
+    color: @color13;
+    font-weight: 600;
+}
+
+#cpu,
+#memory,
+#temperature {
+    color: mix(@foreground, @color5, 0.20);
+}
+
+#pulseaudio {
+    color: mix(@foreground, @color6, 0.25);
+}
+
+#clock {
+    background: alpha(@accent, 0.12);
+    font-weight: bold;
+    padding: 0 10px;
+}
+
+#custom-power {
+    color: @accent;
+    margin-left: 2px;
+}
+
+#custom-layout:hover,
+#custom-power:hover,
+#network:hover,
+#pulseaudio:hover,
+#clock:hover,
+#cpu:hover,
+#memory:hover {
+    background: alpha(@accent, 0.20);
+}
+
+#custom-sep {
+    color: @outline;
+    padding: 0 2px;
+}
+
+#mpris.paused,
+#pulseaudio.muted {
+    color: @subtle;
+}
+
+#battery.warning {
+    color: mix(@color3, @foreground, 0.40);
+}
+
+#battery.critical:not(.charging),
+#temperature.critical {
+    background: alpha(@color1, 0.35);
+    color: @foreground;
+    border: 1px solid @color1;
+}
+
+#battery.charging {
+    color: mix(@color2, @foreground, 0.40);
+}
+
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+    background: alpha(@color1, 0.25);
+}

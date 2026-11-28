@@ -1,0 +1,30 @@
+{
+    "label" : "hibernate",
+    "action" : "systemctl hibernate",
+    "text" : "Hibernate  [h]",
+    "keybind" : "h"
+}
+{
+    "label" : "suspend",
+    "action" : "systemctl suspend",
+    "text" : "Suspend  [s]",
+    "keybind" : "s"
+}
+{
+    "label" : "reboot",
+    "action" : "systemctl reboot",
+    "text" : "Reboot  [r]",
+    "keybind" : "r"
+}
+{
+    "label" : "shutdown",
+    "action" : "systemctl poweroff",
+    "text" : "Shutdown  [p]",
+    "keybind" : "p"
+}
+{
+    "label" : "logout",
+    "action" : "mmsg dispatch quit",
+    "text" : "Logout  [l]",
+    "keybind" : "l"
+}
