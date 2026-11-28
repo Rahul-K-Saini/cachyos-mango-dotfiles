@@ -14,6 +14,9 @@ else
         WALL="${PREV:-/home/rahul/.local/share/wallpapers/Nordic-mountain-wallpaper.jpg}"
     fi
     printf '%s\n' "${WALL}" > "${STATE_FILE}"
+
+    # Auto-apply matching theme from the new boot wallpaper once Waybar/Mako are up
+    (sleep 1.2 && /usr/bin/python3 /home/rahul/.config/mango/scripts/apply-theme.py auto "${WALL}") >/dev/null 2>&1 &
 fi
 
 exec swaybg -i "${WALL}" -m fill
