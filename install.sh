@@ -5,7 +5,7 @@ DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 CONFIG_DIR="${HOME}/.config"
 mkdir -p "${CONFIG_DIR}"
 
-APPS=(mango waybar fuzzel mako foot wlogout)
+APPS=(mango waybar fuzzel mako foot wlogout hypr)
 
 for app in "${APPS[@]}"; do
     src="${DOTFILES_DIR}/.config/${app}"

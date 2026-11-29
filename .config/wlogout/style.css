@@ -11,8 +11,8 @@ window {
 
 button {
     color: #e6e8f0;
-    background-color: rgba(20, 16, 15, 0.90);
-    border: 2px solid rgba(203, 99, 79, 0.50);
+    background-color: rgba(19, 20, 20, 0.90);
+    border: 2px solid rgba(100, 183, 183, 0.50);
     border-radius: 12px;
     background-repeat: no-repeat;
     background-position: center 38%;
@@ -28,11 +28,12 @@ button:hover {
     background-size: 34%;
     margin: 4px;
     outline-style: none;
-    background-color: rgba(203, 99, 79, 0.26);
-    border-color: #cb9e4f;
+    background-color: rgba(100, 183, 183, 0.26);
+    border-color: #77a0c6;
     color: #ffffff;
 }
 
+#lock      { background-image: image(url("/usr/share/wlogout/icons/lock.png")); }
 #hibernate { background-image: image(url("/usr/share/wlogout/icons/hibernate.png")); }
 #suspend   { background-image: image(url("/usr/share/wlogout/icons/suspend.png")); }
 #reboot    { background-image: image(url("/usr/share/wlogout/icons/reboot.png")); }

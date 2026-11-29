@@ -11,7 +11,7 @@
     "custom/arch",
     "custom/sep",
     "mango/workspaces",
-    "custom/layout",
+    "mango/layout",
     "custom/sep",
     "pulseaudio#mic",
     "pulseaudio#audio",
@@ -49,9 +49,8 @@
     "overview-label": "OVERVIEW"
   },
 
-  "custom/layout": {
-    "exec": "/home/rahul/.config/waybar/scripts/mango-layout.sh",
-    "return-type": "json",
+  "mango/layout": {
+    "format": "󰕰 {symbol}",
     "on-click": "/home/rahul/.config/mango/scripts/layout-cycle.sh next",
     "on-click-right": "/home/rahul/.config/mango/scripts/layout-cycle.sh prev"
   },

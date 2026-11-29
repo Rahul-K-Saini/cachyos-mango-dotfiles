@@ -1,4 +1,10 @@
 {
+    "label" : "lock",
+    "action" : "/home/rahul/.config/mango/scripts/lock.sh",
+    "text" : "Lock  [l]",
+    "keybind" : "l"
+}
+{
     "label" : "hibernate",
     "action" : "systemctl hibernate",
     "text" : "Hibernate  [h]",
@@ -25,6 +31,6 @@
 {
     "label" : "logout",
     "action" : "mmsg dispatch quit",
-    "text" : "Logout  [l]",
-    "keybind" : "l"
+    "text" : "Logout  [e]",
+    "keybind" : "e"
 }

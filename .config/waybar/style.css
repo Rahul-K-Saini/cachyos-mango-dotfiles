@@ -107,7 +107,7 @@ tooltip label {
   background: @color1;
 }
 
-#custom-layout,
+#layout,
 #cpu,
 #memory,
 #temperature,
@@ -124,7 +124,7 @@ tooltip label {
   transition: background-color 160ms ease, color 160ms ease;
 }
 
-#custom-layout {
+#layout {
   color: @color13;
   font-weight: 600;
 }
@@ -149,7 +149,7 @@ tooltip label {
   margin-left: 2px;
 }
 
-#custom-layout:hover,
+#layout:hover,
 #custom-power:hover,
 #network:hover,
 #pulseaudio:hover,

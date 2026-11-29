@@ -4,7 +4,7 @@ set -euo pipefail
 DIR="${1:-next}"
 
 python3 - "${DIR}" <<'PY'
-import json, subprocess, sys
+import fcntl, json, os, subprocess, sys
 
 direction = sys.argv[1]
 layouts = [
@@ -16,23 +16,33 @@ layouts = [
 ]
 symbols = [x[0] for x in layouts]
 
-data = json.loads(subprocess.check_output(["mmsg", "get", "all-tags"], text=True))
-cur = "DW"
-for mon in data.get("all_tags", []):
-    for tag in mon.get("tags", []):
-        if tag.get("is_active"):
-            cur = tag.get("layout", "DW")
-            break
+lock_path = os.path.join(os.environ.get("XDG_RUNTIME_DIR", "/tmp"), "mango-layout-cycle.lock")
+with open(lock_path, "w") as lock_fp:
+    fcntl.flock(lock_fp, fcntl.LOCK_EX)
 
-idx = symbols.index(cur) if cur in symbols else 0
-step = -1 if direction == "prev" else 1
-sym, name, label = layouts[(idx + step) % len(layouts)]
+    data = json.loads(subprocess.check_output(["mmsg", "get", "all-monitors"], text=True))
+    monitors = data.get("monitors", [])
+    if not monitors:
+        sys.exit(1)
 
-subprocess.run(["mmsg", "dispatch", f"setlayout,{name}"], check=True, stdout=subprocess.DEVNULL)
-subprocess.run([
-    "notify-send",
-    "-h", "string:x-canonical-private-synchronous:mango-layout",
-    "-t", "1200",
-    "Layout", f"{sym} · {label}",
-], check=False)
+    mon = next((m for m in monitors if m.get("active")), monitors[0])
+    cur = mon.get("layout_symbol") or next(
+        (t.get("layout") for t in mon.get("tags", []) if t.get("is_active")), "DW"
+    )
+
+    step = -1 if direction == "prev" else 1
+    if cur in symbols:
+        target_idx = (symbols.index(cur) + step) % len(layouts)
+    else:
+        target_idx = 0 if step > 0 else -1
+
+    sym, name, label = layouts[target_idx]
+
+    subprocess.run(["mmsg", "dispatch", f"setlayout,{name}"], check=True, stdout=subprocess.DEVNULL)
+    subprocess.run([
+        "notify-send",
+        "-h", "string:x-canonical-private-synchronous:mango-layout",
+        "-t", "1200",
+        "Layout", f"{sym} · {label}",
+    ], check=False)
 PY

@@ -2,7 +2,7 @@
 set -euo pipefail
 
 python3 -u - <<'PY'
-import json, subprocess
+import json, os, subprocess, time
 
 LABELS = {
     "DW": "Dwindle",
@@ -21,28 +21,46 @@ LABELS = {
     "VF": "Vert Fair",
 }
 
+output_name = os.environ.get("WAYBAR_OUTPUT_NAME", "")
+last_payload = None
+
 def emit(line):
+    global last_payload
     try:
         data = json.loads(line)
     except Exception:
         return
-    tags_groups = data.get("all_tags") or ([data] if "tags" in data else [])
-    for mon in tags_groups:
-        for tag in mon.get("tags", []):
-            if tag.get("is_active"):
-                sym = tag.get("layout", "?")
-                name = LABELS.get(sym, sym)
-                print(json.dumps({"text": f"󰕰 {sym}", "tooltip": f"Layout: {name} (L-click: next, R-click: prev)"}), flush=True)
-                return
+    monitors = data.get("monitors") or []
+    if not monitors:
+        return
+    mon = next((m for m in monitors if output_name and m.get("name") == output_name), None)
+    if mon is None:
+        mon = next((m for m in monitors if m.get("active")), monitors[0])
+    sym = mon.get("layout_symbol") or next(
+        (t.get("layout") for t in mon.get("tags", []) if t.get("is_active")), "?"
+    )
+    name = LABELS.get(sym, sym)
+    payload = json.dumps({
+        "text": f"󰕰 {sym}",
+        "tooltip": f"Layout: {name} (L-click: next, R-click: prev)",
+    })
+    if payload != last_payload:
+        print(payload, flush=True)
+        last_payload = payload
 
-# Emit initial state immediately
-try:
-    emit(subprocess.check_output(["mmsg", "get", "all-tags"], text=True))
-except Exception:
-    print(json.dumps({"text": "󰕰 ?"}), flush=True)
-
-# Stream live layout & workspace changes with zero polling
-proc = subprocess.Popen(["mmsg", "watch", "all-tags"], stdout=subprocess.PIPE, text=True)
-for line in proc.stdout:
-    emit(line)
+while True:
+    proc = None
+    try:
+        proc = subprocess.Popen(["mmsg", "watch", "all-monitors"], stdout=subprocess.PIPE, text=True)
+        assert proc.stdout is not None
+        for line in proc.stdout:
+            emit(line)
+        proc.wait()
+    except Exception:
+        if last_payload is None:
+            print(json.dumps({"text": "󰕰 ?"}), flush=True)
+    finally:
+        if proc is not None and proc.poll() is None:
+            proc.terminate()
+    time.sleep(1)
 PY
