@@ -4,32 +4,34 @@
 * {
   font-family: "FiraCode Nerd Font";
   font-size: 12px;
-  font-weight: 500;
   color: @foreground;
   background: none;
 }
 
-#bar {
+#bar,
+#bar.sel {
   background-color: @surface;
   color: @foreground;
+  margin: 0px;
   padding: 0px 8px;
 }
 
 #custom-arch {
   font-size: 15px;
   color: @color6;
+  background-color: @surface;
   padding: 0px 9px 0px 7px;
-  margin: 4px 2px;
-  border-radius: 8px;
+  margin: 0px;
+  border-radius: 0px;
 }
 
 #tags {
   padding: 0px 7px;
   min-width: 20px;
-  margin: 4px 2px;
-  border-radius: 8px;
+  margin: 0px;
+  border-radius: 0px;
   color: @foreground;
-  background: none;
+  background-color: @surface;
 }
 
 #tags.empty {
@@ -45,30 +47,31 @@
 
 #tags.active {
   color: @background;
-  background-color: @accent;
+  background-color: @accent-bg;
   font-weight: bold;
 }
 
 #tags.urgent {
   color: @background;
-  background-color: @color1;
+  background-color: @urgent-bg;
   font-weight: bold;
 }
 
 #overview {
   color: @background;
-  background-color: @accent;
-  padding: 0px 8px;
-  margin: 4px 2px;
-  border-radius: 8px;
+  background-color: @accent-bg;
+  padding: 2px 8px;
+  margin: 0px;
+  border-radius: 0px;
   font-weight: bold;
 }
 
 #clock {
   font-weight: bold;
   padding: 0px 10px;
-  margin: 4px 2px;
+  margin: 0px;
   color: @foreground;
+  background: none;
 }
 
 #custom-mpris,
@@ -79,9 +82,10 @@
 #battery,
 #custom-power {
   padding: 0px 8px;
-  margin: 4px 1px;
-  border-radius: 8px;
+  margin: 0px;
+  border-radius: 0px;
   color: @foreground;
+  background-color: @surface;
 }
 
 #custom-mic,
@@ -99,5 +103,5 @@
 
 #custom-power {
   color: @accent;
-  margin: 4px 2px;
+  margin: 0px;
 }

@@ -11,8 +11,8 @@ window {
 
 button {
     color: #e6e8f0;
-    background-color: rgba(20, 20, 15, 0.90);
-    border: 2px solid rgba(183, 183, 91, 0.50);
+    background-color: rgba(15, 20, 18, 0.90);
+    border: 2px solid rgba(53, 183, 140, 0.50);
     border-radius: 12px;
     background-repeat: no-repeat;
     background-position: center 38%;
@@ -28,8 +28,8 @@ button:hover {
     background-size: 34%;
     margin: 4px;
     outline-style: none;
-    background-color: rgba(183, 183, 91, 0.26);
-    border-color: #97c663;
+    background-color: rgba(53, 183, 140, 0.26);
+    border-color: #39b1c6;
     color: #ffffff;
 }
 
