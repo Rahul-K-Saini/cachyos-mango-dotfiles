@@ -1,0 +1,78 @@
+// fastfetch: run `fastfetch`. Neutral Gray, using the terminal's own palette slots
+// (foot.ini): labels in dim grey (90), values in the normal text colour, meters
+// green / yellow / red by level, like the bar's status colours. No logo; four ruled
+// sections on one gutter. Nothing slow runs: Java is read from release files
+// instead of starting the JVM.
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": null,
+  "display": {
+    "separator": "",
+    "key": { "width": 14 },
+    "color": { "keys": "90", "title": "default" },
+    "size": { "ndigits": 1 },
+    "percent": { "type": 27, "green": "32", "yellow": "33", "red": "31" },
+    "bar": {
+      "char": { "elapsed": "━", "total": "━" },
+      "width": 12,
+      "border": { "left": "", "right": "" },
+      "color": { "total": "90" }
+    }
+  },
+  "modules": [
+    "break",
+    { "type": "title", "format": "  {#1}{user-name}{#}{#90}@{#}{#1}{host-name}{#}" },
+    "break",
+
+    { "type": "custom", "format": "  {#90}── {#}{#1}system{#}{#90} ───────────────────────────────────" },
+    { "type": "os", "key": "  os", "format": "{pretty-name}" },
+    { "type": "kernel", "key": "  kernel", "format": "{release}" },
+    { "type": "packages", "key": "  packages", "format": "{pacman} pacman{?flatpak-system} {#90}·{#} {flatpak-system} flatpak{?}" },
+    { "type": "uptime", "key": "  uptime", "format": "{?days}{days}d {?}{hours}h {minutes}m" },
+    {
+      "type": "command", "key": "  installed", "shell": "bash",
+      "text": "t=$(stat -c %W /); n=$(( ($(date +%s) - t) / 86400 )); printf '%s \\e[90m·\\e[0m %s day%s' \"$(date -d @$t '+%d %b %Y')\" $n $([ $n = 1 ] || echo s)"
+    },
+    "break",
+
+    { "type": "custom", "format": "  {#90}── {#}{#1}hardware{#}{#90} ─────────────────────────────────" },
+    { "type": "host", "key": "  host", "format": "{name}" },
+    {
+      "type": "command", "key": "  cpu", "shell": "bash",
+      "text": "c=$(sed -n 's/^model name[^:]*: //p;T;q' /proc/cpuinfo | sed -E 's/\\((R|TM)\\)//g; s/ CPU| @.*//g; s/  +/ /g'); printf '%s \\e[90m·\\e[0m %s threads' \"$c\" $(nproc)"
+    },
+    { "type": "gpu", "key": "  gpu", "format": "{name}" },
+    { "type": "memory", "key": "  memory", "format": "{percentage-bar}  {used} / {total} {#90}·{#} {percentage}" },
+    { "type": "disk", "key": "  disk", "folders": "/", "format": "{size-percentage-bar}  {size-used} / {size-total} {#90}·{#} {size-percentage}" },
+    { "type": "battery", "key": "  battery", "format": "{capacity-bar}  {capacity} {#90}·{#} {status}" },
+    "break",
+
+    { "type": "custom", "format": "  {#90}── {#}{#1}desktop{#}{#90} ──────────────────────────────────" },
+    {
+      "type": "command", "key": "  wm", "shell": "bash",
+      "text": "v=$(mango -v 2>/dev/null | awk '{print $2}'); printf 'mango %s \\e[90m·\\e[0m Wayland' \"${v%%(*}\""
+    },
+    { "type": "terminal", "key": "  terminal", "format": "{pretty-name} {version}" },
+    { "type": "shell", "key": "  shell", "format": "{pretty-name} {version}" },
+    { "type": "custom", "key": "  fonts", "format": "FiraCode Nerd Font" },
+    "break",
+
+    { "type": "custom", "format": "  {#90}── {#}{#1}dev{#}{#90} ──────────────────────────────────────" },
+    {
+      "type": "command", "key": "  java", "shell": "bash",
+      "text": "for r in \"$HOME/.sdkman/candidates/java/current/release\" /usr/lib/jvm/default/release; do [ -r \"$r\" ] && { . \"$r\"; printf '%s \\e[90m·\\e[0m %s' \"$JAVA_VERSION\" \"${IMPLEMENTOR#Eclipse }\"; exit; }; done; printf 'not installed'"
+    },
+    {
+      "type": "command", "key": "  maven", "shell": "bash",
+      "text": "m=$(readlink \"$HOME/.sdkman/candidates/maven/current\" 2>/dev/null); [ -n \"$m\" ] && printf '%s' \"${m##*/}\" || printf 'not installed'"
+    },
+    {
+      "type": "command", "key": "  node", "shell": "bash",
+      "text": "command -v node >/dev/null && node --version | sed 's/^v//' || printf 'not installed'"
+    },
+    "break",
+
+    { "type": "colors", "symbol": "circle", "paddingLeft": 2 },
+    "break"
+  ]
+}

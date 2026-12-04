@@ -1,7 +1,7 @@
 font=FiraCode Nerd Font 10
-background-color=#131414ee
+background-color=#14140fee
 text-color=#e6e8f0
-border-color=#64b7b7
+border-color=#b7b75b
 border-size=1
 border-radius=6
 padding=10
@@ -13,3 +13,6 @@ max-visible=3
 [urgency=high]
 border-color=#f7768e
 default-timeout=0
+
+[mode=do-not-disturb]
+invisible=1

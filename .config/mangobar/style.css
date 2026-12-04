@@ -1,0 +1,103 @@
+/* End-to-end MangoBar — FiraCode Nerd Font, theme-synced via colors.css */
+@import "colors.css";
+
+* {
+  font-family: "FiraCode Nerd Font";
+  font-size: 12px;
+  font-weight: 500;
+  color: @foreground;
+  background: none;
+}
+
+#bar {
+  background-color: @surface;
+  color: @foreground;
+  padding: 0px 8px;
+}
+
+#custom-arch {
+  font-size: 15px;
+  color: @color6;
+  padding: 0px 9px 0px 7px;
+  margin: 4px 2px;
+  border-radius: 8px;
+}
+
+#tags {
+  padding: 0px 7px;
+  min-width: 20px;
+  margin: 4px 2px;
+  border-radius: 8px;
+  color: @foreground;
+  background: none;
+}
+
+#tags.empty {
+  color: #777777;
+  font-weight: normal;
+}
+
+#tags.occupied {
+  color: @occupied;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+#tags.active {
+  color: @background;
+  background-color: @accent;
+  font-weight: bold;
+}
+
+#tags.urgent {
+  color: @background;
+  background-color: @color1;
+  font-weight: bold;
+}
+
+#overview {
+  color: @background;
+  background-color: @accent;
+  padding: 0px 8px;
+  margin: 4px 2px;
+  border-radius: 8px;
+  font-weight: bold;
+}
+
+#clock {
+  font-weight: bold;
+  padding: 0px 10px;
+  margin: 4px 2px;
+  color: @foreground;
+}
+
+#custom-mpris,
+#tray,
+#network,
+#custom-mic,
+#volume,
+#battery,
+#custom-power {
+  padding: 0px 8px;
+  margin: 4px 1px;
+  border-radius: 8px;
+  color: @foreground;
+}
+
+#custom-mic,
+#volume {
+  color: @audio;
+}
+
+#battery {
+  color: @battery;
+}
+
+#network.disconnected {
+  color: @color1;
+}
+
+#custom-power {
+  color: @accent;
+  margin: 4px 2px;
+}

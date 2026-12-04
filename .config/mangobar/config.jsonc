@@ -1,0 +1,104 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 34,
+  "margin-top": 0,
+  "margin-left": 0,
+  "margin-right": 0,
+  "spacing": 2,
+  "modules-left": [
+    "custom/arch",
+    "mango/workspaces",
+    "custom/mpris",
+    "tray"
+  ],
+  "modules-center": [
+    "clock"
+  ],
+  "modules-right": [
+    "network",
+    "custom/mic",
+    "pulseaudio",
+    "battery",
+    "custom/power"
+  ],
+  "custom/arch": {
+    "format": "",
+    "on-click": "fuzzel",
+    "on-click-right": "footclient btop"
+  },
+  "mango/workspaces": {
+    "hide-empty": false,
+    "overview-label": "OVERVIEW",
+    "on-click": "activate",
+    "on-click-right": "toggle"
+  },
+  "custom/mpris": {
+    "exec": "/home/rahul/.config/mangobar/scripts/mpris.sh",
+    "interval": 2,
+    "max-length": 36,
+    "on-click": "playerctl play-pause",
+    "on-click-middle": "playerctl previous",
+    "on-click-right": "playerctl next"
+  },
+  "tray": {
+    "icon-size": 15,
+    "spacing": 10
+  },
+  "clock": {
+    "format": "%H:%M:%S",
+    "format-alt": "%d/%m/%Y",
+    "interval": 1
+  },
+  "network": {
+    "format-wifi": "󰤨",
+    "format-ethernet": "󰈀",
+    "format-disconnected": "󰤭",
+    "interval": 5,
+    "on-click": "/home/rahul/.config/mango/scripts/wifi-menu.sh"
+  },
+  "custom/mic": {
+    "exec": "/home/rahul/.config/mangobar/scripts/mic.sh",
+    "interval": 2,
+    "signal": 1,
+    "on-click": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle && pkill -RTMIN+1 mangobar",
+    "on-click-right": "pavucontrol"
+  },
+  "pulseaudio": {
+    "format": "{icon} {volume}%",
+    "format-muted": "󰝟 Muted",
+    "icons": [
+      "󰕿",
+      "󰖀",
+      "󰕾"
+    ],
+    "scroll-step": 2,
+    "max-volume": 100,
+    "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+    "on-click-right": "pavucontrol"
+  },
+  "battery": {
+    "format": "{icon} {percent}%",
+    "icons": [
+      "󰁺",
+      "󰁻",
+      "󰁼",
+      "󰁽",
+      "󰁾",
+      "󰁿",
+      "󰂀",
+      "󰂁",
+      "󰂂",
+      "󰁹"
+    ],
+    "icon-charging": "󰂄",
+    "icon-full": "󰚥",
+    "icon-ac": "󰚥"
+  },
+  "custom/power": {
+    "format": "⏻",
+    "on-click": "/home/rahul/.config/mango/scripts/power-menu.sh",
+    "on-click-right": "systemctl suspend",
+    "on-click-middle": "systemctl reboot"
+  }
+}
