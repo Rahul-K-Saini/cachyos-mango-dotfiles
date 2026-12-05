@@ -88,20 +88,6 @@
   background-color: @surface;
 }
 
-#custom-mic,
-#volume {
-  color: @audio;
-}
-
-#battery {
-  color: @battery;
-}
-
-#network.disconnected {
-  color: @color1;
-}
-
 #custom-power {
   color: @accent;
-  margin: 0px;
 }
