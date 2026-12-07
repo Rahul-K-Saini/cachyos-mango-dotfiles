@@ -17,8 +17,8 @@
   ],
   "modules-right": [
     "network",
+    "custom/bluetooth",
     "custom/mic",
-    "pulseaudio",
     "battery",
     "custom/power"
   ],
@@ -56,6 +56,13 @@
     "interval": 5,
     "on-click": "/home/rahul/.config/mango/scripts/wifi-menu.sh"
   },
+  "custom/bluetooth": {
+    "exec": "/home/rahul/.config/mangobar/scripts/bluetooth.sh",
+    "interval": 5,
+    "signal": 2,
+    "on-click": "/home/rahul/.config/mango/scripts/settings-menu.sh --bluetooth",
+    "on-click-right": "/home/rahul/.config/mangobar/scripts/bluetooth.sh --toggle"
+  },
   "custom/mic": {
     "exec": "/home/rahul/.config/mangobar/scripts/mic.sh",
     "interval": 2,
@@ -63,21 +70,9 @@
     "on-click": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle && pkill -RTMIN+1 mangobar",
     "on-click-right": "pavucontrol"
   },
-  "pulseaudio": {
-    "format": "{icon} {volume}%",
-    "format-muted": "󰝟 Muted",
-    "icons": [
-      "󰕿",
-      "󰖀",
-      "󰕾"
-    ],
-    "scroll-step": 2,
-    "max-volume": 100,
-    "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
-    "on-click-right": "pavucontrol"
-  },
   "battery": {
-    "format": "{icon} {percent}%",
+    "format": "{icon}",
+    "format-alt": "{icon} {percent}%",
     "icons": [
       "󰁺",
       "󰁻",

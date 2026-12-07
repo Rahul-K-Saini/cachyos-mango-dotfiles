@@ -1,36 +1,36 @@
 {
     "label" : "lock",
     "action" : "/home/rahul/.config/mango/scripts/lock.sh",
-    "text" : "Lock  [l]",
+    "text" : "Lock",
     "keybind" : "l"
-}
-{
-    "label" : "hibernate",
-    "action" : "systemctl hibernate",
-    "text" : "Hibernate  [h]",
-    "keybind" : "h"
 }
 {
     "label" : "suspend",
     "action" : "systemctl suspend",
-    "text" : "Suspend  [s]",
+    "text" : "Suspend",
     "keybind" : "s"
+}
+{
+    "label" : "hibernate",
+    "action" : "systemctl hibernate",
+    "text" : "Hibernate",
+    "keybind" : "h"
+}
+{
+    "label" : "logout",
+    "action" : "mmsg dispatch quit",
+    "text" : "Logout",
+    "keybind" : "e"
 }
 {
     "label" : "reboot",
     "action" : "systemctl reboot",
-    "text" : "Reboot  [r]",
+    "text" : "Reboot",
     "keybind" : "r"
 }
 {
     "label" : "shutdown",
     "action" : "systemctl poweroff",
-    "text" : "Shutdown  [p]",
+    "text" : "Shutdown",
     "keybind" : "p"
-}
-{
-    "label" : "logout",
-    "action" : "mmsg dispatch quit",
-    "text" : "Logout  [e]",
-    "keybind" : "e"
 }

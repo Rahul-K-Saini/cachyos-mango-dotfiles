@@ -1,7 +1,7 @@
 font=FiraCode Nerd Font 10
-background-color=#141414ee
+background-color=#140f11ee
 text-color=#e6e8f0
-border-color=#648eb7
+border-color=#e10c69
 border-size=1
 border-radius=6
 padding=10
@@ -16,3 +16,17 @@ default-timeout=0
 
 [mode=do-not-disturb]
 invisible=1
+
+[app-name=osd]
+invisible=0
+anchor=center
+layer=overlay
+width=240
+padding=14,18
+border-radius=12
+border-size=1
+font=FiraCode Nerd Font 12
+text-alignment=center
+format=<b>%s</b>
+default-timeout=1400
+progress-color=over #e10c6955

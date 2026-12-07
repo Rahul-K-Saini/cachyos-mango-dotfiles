@@ -2,7 +2,8 @@
     background-image: none;
     box-shadow: none;
     font-family: "FiraCode Nerd Font", monospace;
-    font-size: 13px;
+    font-size: 14px;
+    font-weight: 500;
 }
 
 window {
@@ -11,25 +12,33 @@ window {
 
 button {
     color: #e6e8f0;
-    background-color: rgba(20, 20, 20, 0.90);
-    border: 2px solid rgba(100, 142, 183, 0.50);
-    border-radius: 12px;
+    background-color: #140f11;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 14px;
+    min-width: 120px;
+    min-height: 0px;
     background-repeat: no-repeat;
-    background-position: center 38%;
-    background-size: 28%;
-    margin: 10px;
-    padding-top: 86px;
-    transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    background-position: center 24%;
+    background-size: 32px;
+    padding: 66px 0px 18px 0px;
+    margin: 0px;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
 button:focus,
 button:active,
 button:hover {
-    background-size: 34%;
-    margin: 4px;
     outline-style: none;
-    background-color: rgba(100, 142, 183, 0.26);
-    border-color: #7778c6;
+    background-color: #470e27;
+    border-color: #e1140c;
+    color: #ffffff;
+}
+
+#shutdown:focus,
+#shutdown:active,
+#shutdown:hover {
+    background-color: #45252c;
+    border-color: #f7768e;
     color: #ffffff;
 }
 

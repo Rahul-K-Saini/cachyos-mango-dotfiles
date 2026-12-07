@@ -221,6 +221,20 @@ default-timeout=0
 
 [mode=do-not-disturb]
 invisible=1
+
+[app-name=osd]
+invisible=0
+anchor=center
+layer=overlay
+width=240
+padding=14,18
+border-radius=12
+border-size=1
+font=FiraCode Nerd Font 12
+text-alignment=center
+format=<b>%s</b>
+default-timeout=1400
+progress-color=over {p['accent']}55
 """, encoding="utf-8")
 
     # 5. Foot (translucent dark + matching cursor/selection)
@@ -231,14 +245,15 @@ invisible=1
     foot_text = re.sub(r"^selection-background=.*$", f"selection-background={p['foot_sel']}", foot_text, flags=re.M)
     FOOT_INI.write_text(foot_text, encoding="utf-8")
 
-    # 6. Wlogout (transparent backdrop + theme-matched cards)
-    br, bg_g, bb = hex_to_rgb(p["bg"])
-    ar, ag, ab = hex_to_rgb(p["accent"])
+    # 6. Wlogout (clear backdrop + solid right-side vertical dock)
+    hover_bg = mix_hex(p["bg"], p["accent"], 0.25)
+    shutdown_bg = mix_hex(p["bg"], "#f7768e", 0.22)
     WLOGOUT_CSS.write_text(f"""* {{
     background-image: none;
     box-shadow: none;
     font-family: "FiraCode Nerd Font", monospace;
-    font-size: 13px;
+    font-size: 14px;
+    font-weight: 500;
 }}
 
 window {{
@@ -247,25 +262,33 @@ window {{
 
 button {{
     color: {p['fg']};
-    background-color: rgba({br}, {bg_g}, {bb}, 0.90);
-    border: 2px solid rgba({ar}, {ag}, {ab}, 0.50);
-    border-radius: 12px;
+    background-color: {p['bg']};
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 14px;
+    min-width: 120px;
+    min-height: 0px;
     background-repeat: no-repeat;
-    background-position: center 38%;
-    background-size: 28%;
-    margin: 10px;
-    padding-top: 86px;
-    transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    background-position: center 24%;
+    background-size: 32px;
+    padding: 66px 0px 18px 0px;
+    margin: 0px;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }}
 
 button:focus,
 button:active,
 button:hover {{
-    background-size: 34%;
-    margin: 4px;
     outline-style: none;
-    background-color: rgba({ar}, {ag}, {ab}, 0.26);
+    background-color: {hover_bg};
     border-color: {p['accent2']};
+    color: #ffffff;
+}}
+
+#shutdown:focus,
+#shutdown:active,
+#shutdown:hover {{
+    background-color: {shutdown_bg};
+    border-color: #f7768e;
     color: #ffffff;
 }}
 

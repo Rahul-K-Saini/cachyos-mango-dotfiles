@@ -13,7 +13,7 @@
   background-color: @surface;
   color: @foreground;
   margin: 0px;
-  padding: 0px 8px;
+  padding: 0px 12px;
 }
 
 #custom-arch {
@@ -77,11 +77,11 @@
 #custom-mpris,
 #tray,
 #network,
+#custom-bluetooth,
 #custom-mic,
-#volume,
 #battery,
 #custom-power {
-  padding: 0px 8px;
+  padding: 0px 9px;
   margin: 0px;
   border-radius: 0px;
   color: @foreground;

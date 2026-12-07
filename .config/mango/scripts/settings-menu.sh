@@ -179,6 +179,7 @@ bluetooth_menu() {
             bluetoothctl power on >/dev/null
             notify-send -t 1500 "Bluetooth" "Powered on"
         fi
+        pkill -RTMIN+2 mangobar 2>/dev/null || true
     elif [[ "${act}" == connect:* ]]; then
         local target_mac="${act#connect:}"
         local target_name="${target_mac#*:}"
@@ -188,12 +189,14 @@ bluetooth_menu() {
         else
             notify-send -u critical -t 2000 "Bluetooth" "Failed to connect to ${target_name}"
         fi
+        pkill -RTMIN+2 mangobar 2>/dev/null || true
     elif [[ "${act}" == disconnect:* ]]; then
         local target_mac="${act#disconnect:}"
         local target_name="${target_mac#*:}"
         target_mac="${target_mac%%:*}"
         bluetoothctl disconnect "${target_mac}" >/dev/null 2>&1 || true
         notify-send -t 1500 "Bluetooth" "Disconnected ${target_name}"
+        pkill -RTMIN+2 mangobar 2>/dev/null || true
     fi
 }
 
@@ -292,6 +295,14 @@ Print                  Full screen screenshot to clipboard
 Super + Shift + R      Reload MangoWM config
 EOF
 }
+
+if [[ "${MODE}" == "--bluetooth" ]]; then
+    bluetooth_menu
+    exit 0
+elif [[ "${MODE}" == "--brightness" ]]; then
+    brightness_menu
+    exit 0
+fi
 
 ROWS=(
     "󰤨  Wi-Fi & Network         · $(wifi_status)"
