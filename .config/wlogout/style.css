@@ -1,7 +1,7 @@
 * {
     background-image: none;
     box-shadow: none;
-    font-family: "FiraCode Nerd Font", monospace;
+    font-family: "JetBrainsMono Nerd Font", monospace;
     font-size: 14px;
     font-weight: 500;
 }
@@ -12,7 +12,7 @@ window {
 
 button {
     color: #e6e8f0;
-    background-color: #140f11;
+    background-color: #140f0f;
     border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: 14px;
     min-width: 120px;
@@ -29,15 +29,15 @@ button:focus,
 button:active,
 button:hover {
     outline-style: none;
-    background-color: #470e27;
-    border-color: #e1140c;
+    background-color: #3c1114;
+    border-color: #c6601a;
     color: #ffffff;
 }
 
 #shutdown:focus,
 #shutdown:active,
 #shutdown:hover {
-    background-color: #45252c;
+    background-color: #45252a;
     border-color: #f7768e;
     color: #ffffff;
 }

@@ -54,7 +54,7 @@
     },
     { "type": "terminal", "key": "  terminal", "format": "{pretty-name} {version}" },
     { "type": "shell", "key": "  shell", "format": "{pretty-name} {version}" },
-    { "type": "custom", "key": "  fonts", "format": "FiraCode Nerd Font" },
+    { "type": "custom", "key": "  fonts", "format": "JetBrainsMono Nerd Font" },
     "break",
 
     { "type": "custom", "format": "  {#90}── {#}{#1}dev{#}{#90} ──────────────────────────────────────" },

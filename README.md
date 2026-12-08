@@ -26,6 +26,7 @@ Minimal, low-RAM Wayland tiling desktop built on **CachyOS** + **MangoWM** (~180
 | `Super + N` / `Super + Shift + N` | Next / Previous tiling layout |
 | `Super + F` / `Super + M` | Toggle float / fullscreen |
 | `Super + W` / `Super + Shift + W` | Wallpaper + Theme picker / Theme-only picker |
+| `Super + Shift + F` | System font picker (JetBrains, Fira Code, Maple, Inter, Cascadia, Geist, Fantasque) |
 | `Super + C` | Clipboard history (`cliphist` + `fuzzel`) |
 | `Super + Shift + S` / `Print` | Region / Full screenshot to clipboard |
 | `Super + Escape` / `Super + Shift + P` | Power menu (`wlogout`) / Direct Hibernate |

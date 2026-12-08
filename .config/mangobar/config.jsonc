@@ -1,7 +1,7 @@
 {
   "layer": "top",
   "position": "top",
-  "height": 34,
+  "height": 26,
   "margin-top": 0,
   "margin-left": 0,
   "margin-right": 0,
@@ -9,11 +9,11 @@
   "modules-left": [
     "custom/arch",
     "mango/workspaces",
-    "custom/mpris",
     "tray"
   ],
   "modules-center": [
-    "clock"
+    "clock",
+    "custom/weather"
   ],
   "modules-right": [
     "network",
@@ -23,7 +23,7 @@
     "custom/power"
   ],
   "custom/arch": {
-    "format": "",
+    "format": "",
     "on-click": "fuzzel",
     "on-click-right": "footclient btop"
   },
@@ -47,7 +47,14 @@
   },
   "clock": {
     "format": "%H:%M",
-    "format-alt": "%d/%m/%Y"
+    "format-alt": "%A, %d %b %Y"
+  },
+  "custom/weather": {
+    "exec": "/home/rahul/.config/mangobar/scripts/weather.sh",
+    "interval": 1800,
+    "signal": 3,
+    "on-click": "/home/rahul/.config/mangobar/scripts/weather.sh --notify",
+    "on-click-right": "/home/rahul/.config/mangobar/scripts/weather.sh --refresh"
   },
   "network": {
     "format-wifi": "󰤨",

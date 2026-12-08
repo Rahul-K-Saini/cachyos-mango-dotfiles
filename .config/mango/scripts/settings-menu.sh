@@ -107,6 +107,10 @@ wallpaper_status() {
     fi
 }
 
+font_status() {
+    python3 /home/rahul/.config/mango/scripts/apply-font.py --label 2>/dev/null || printf 'Fira Code\n'
+}
+
 power_status() {
     case "$(powerprofilesctl get 2>/dev/null || true)" in
         performance) printf 'Performance\n' ;;
@@ -281,6 +285,7 @@ Super + E              File manager (Yazi)
 Super + V              Clipboard history
 Super + W              Wallpaper & theme picker
 Super + Shift + W      Color theme picker
+Super + Shift + F      System font picker
 Super + N / Shift + N  Next / previous tiling layout
 Super + F / M          Toggle floating / fullscreen
 Super + Q / Alt + F4   Close focused window
@@ -312,6 +317,7 @@ ROWS=(
     "󰍹  Displays                · $(displays_status)"
     "󰸉  Wallpaper & Theme       · $(wallpaper_status)"
     "󰏘  Color Theme             · Switch palette"
+    "󰛖  Font                    · $(font_status)"
     "󰓅  Power Mode              · $(power_status)"
     "󰂛  Do Not Disturb          · $(dnd_status)"
     "󰃢  Clear Clipboard History · $(clipboard_status)"
@@ -334,8 +340,9 @@ case "${CHOICE}" in
     4) displays_menu ;;
     5) exec /home/rahul/.config/mango/scripts/theme-wall.sh both ;;
     6) exec /home/rahul/.config/mango/scripts/theme-wall.sh theme ;;
-    7) power_menu ;;
-    8)
+    7) exec /home/rahul/.config/mango/scripts/font-picker.sh ;;
+    8) power_menu ;;
+    9)
         if [[ "$(dnd_status)" == "On" ]]; then
             makoctl mode -t do-not-disturb >/dev/null
             notify-send -t 1500 "Do Not Disturb" "Notifications enabled"
@@ -344,9 +351,9 @@ case "${CHOICE}" in
             makoctl mode -t do-not-disturb >/dev/null
         fi
         ;;
-    9)
+    10)
         cliphist wipe
         notify-send -t 1500 "Clipboard" "History cleared"
         ;;
-    10) shortcuts_menu ;;
+    11) shortcuts_menu ;;
 esac

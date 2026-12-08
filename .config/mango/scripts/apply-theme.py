@@ -4,19 +4,22 @@ Zero-RAM Theme & Wallpaper Applier for MangoWM + Waybar + Fuzzel + Mako + Foot.
 Supports presets (black-red, catppuccin, tokyonight) and automatic wallpaper palette extraction via ImageMagick.
 """
 import colorsys
+import importlib.util
+import os
 import pathlib
 import re
 import subprocess
 import sys
 
 HOME = pathlib.Path("/home/rahul")
-MANGO_DIR = HOME / ".config/mango"
-MANGOBAR_DIR = HOME / ".config/mangobar"
-FUZZEL_INI = HOME / ".config/fuzzel/fuzzel.ini"
-MAKO_CFG = HOME / ".config/mako/config"
-FOOT_INI = HOME / ".config/foot/foot.ini"
-WLOGOUT_CSS = HOME / ".config/wlogout/style.css"
-HYPR_COLORS = HOME / ".config/hypr/colors.conf"
+CONFIG_DIR = pathlib.Path(os.environ.get("MANGO_CONFIG_DIR", str(HOME / ".config")))
+MANGO_DIR = CONFIG_DIR / "mango"
+MANGOBAR_DIR = CONFIG_DIR / "mangobar"
+FUZZEL_INI = CONFIG_DIR / "fuzzel/fuzzel.ini"
+MAKO_CFG = CONFIG_DIR / "mako/config"
+FOOT_INI = CONFIG_DIR / "foot/foot.ini"
+WLOGOUT_CSS = CONFIG_DIR / "wlogout/style.css"
+HYPR_COLORS = CONFIG_DIR / "hypr/colors.conf"
 WALL_STATE = MANGO_DIR / "current-wallpaper"
 
 PRESETS = {
@@ -116,7 +119,26 @@ def mix_hex(h1: str, h2: str, w2: float) -> str:
         b1 * (1.0 - w2) + b2 * w2,
     )
 
+def get_active_fonts() -> tuple[str, str]:
+    try:
+        script_path = pathlib.Path(__file__).with_name("apply-font.py")
+        spec = importlib.util.spec_from_file_location("apply_font", script_path)
+        if spec and spec.loader:
+            mod = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(mod)
+            ui_font = mod.get_active_ui_font(CONFIG_DIR)
+            fuzzel_font = (
+                mod.get_active_fuzzel_font(CONFIG_DIR)
+                if hasattr(mod, "get_active_fuzzel_font")
+                else f"{ui_font}:size=11"
+            )
+            return ui_font, fuzzel_font
+    except Exception:
+        pass
+    return "FiraCode Nerd Font", "FiraCode Nerd Font:size=11"
+
 def apply_palette(p: dict):
+    ui_font, fuzzel_font = get_active_fonts()
     # 1. MangoBar colors.css (precomputed #RRGGBB/#RRGGBBAA hex — mangobar does not support rgba() or nested mix())
     bar_alpha = "cc"
     accent_c = mix_hex(p["c5"], p["fg"], 0.25)
@@ -168,7 +190,7 @@ def apply_palette(p: dict):
     ac2_h = p["accent2"].lstrip("#")
     in_h = p["border_inactive"].lstrip("#")
     FUZZEL_INI.write_text(f"""[main]
-font=FiraCode Nerd Font:size=11
+font={fuzzel_font}
 dpi-aware=no
 prompt="󰍉  "
 placeholder="Search apps…"
@@ -189,6 +211,7 @@ background={bg_h}f0
 text={fg_h}ff
 prompt={ac_h}ff
 placeholder=71717aff
+message={fg_h}cc
 input=ffffffff
 match={ac2_h}ff
 selection={in_h}ff
@@ -203,7 +226,7 @@ selection-radius=8
 """, encoding="utf-8")
 
     # 4. Mako
-    MAKO_CFG.write_text(f"""font=FiraCode Nerd Font 10
+    MAKO_CFG.write_text(f"""font={ui_font} 10
 background-color={p['bg']}ee
 text-color={p['fg']}
 border-color={p['accent']}
@@ -230,7 +253,7 @@ width=240
 padding=14,18
 border-radius=12
 border-size=1
-font=FiraCode Nerd Font 12
+font={ui_font} 12
 text-alignment=center
 format=<b>%s</b>
 default-timeout=1400
@@ -251,7 +274,7 @@ progress-color=over {p['accent']}55
     WLOGOUT_CSS.write_text(f"""* {{
     background-image: none;
     box-shadow: none;
-    font-family: "FiraCode Nerd Font", monospace;
+    font-family: "{ui_font}", monospace;
     font-size: 14px;
     font-weight: 500;
 }}
@@ -312,15 +335,16 @@ $accent2 = rgba({ac2_h}ff)
 $fail = rgba(f7768eff)
 """, encoding="utf-8")
 
-    # 7. Reload MangoWM, Mako, and MangoBar cleanly
-    subprocess.run(["mmsg", "dispatch", "reload_config"], check=False, stdout=subprocess.DEVNULL)
-    subprocess.run(["makoctl", "reload"], check=False, stdout=subprocess.DEVNULL)
-    subprocess.run(["pkill", "-x", "mangobar"], check=False)
-    subprocess.run(["mmsg", "dispatch", "spawn,mangobar"], check=False, stdout=subprocess.DEVNULL)
-    subprocess.run([
-        "notify-send", "-t", "2000",
-        "Theme Applied", p["label"],
-    ], check=False)
+    if os.environ.get("MANGO_NO_RELOAD") != "1":
+        # 7. Reload MangoWM, Mako, and MangoBar cleanly
+        subprocess.run(["mmsg", "dispatch", "reload_config"], check=False, stdout=subprocess.DEVNULL)
+        subprocess.run(["makoctl", "reload"], check=False, stdout=subprocess.DEVNULL)
+        subprocess.run(["pkill", "-x", "mangobar"], check=False)
+        subprocess.run(["mmsg", "dispatch", "spawn,mangobar"], check=False, stdout=subprocess.DEVNULL)
+        subprocess.run([
+            "notify-send", "-t", "2000",
+            "Theme Applied", p["label"],
+        ], check=False)
 
 def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else "black-red"
