@@ -8,14 +8,14 @@
   "spacing": 0,
   "modules-left": [
     "custom/arch",
-    "mango/workspaces",
-    "tray"
+    "mango/workspaces"
   ],
   "modules-center": [
     "clock",
     "custom/weather"
   ],
   "modules-right": [
+    "tray",
     "network",
     "custom/bluetooth",
     "custom/mic",
