@@ -23,6 +23,7 @@ done
 
 chmod +x "${DOTFILES_DIR}"/.config/mango/scripts/*.sh \
          "${DOTFILES_DIR}"/.config/mango/scripts/*.py \
-         "${DOTFILES_DIR}"/.config/mangobar/scripts/*.sh 2>/dev/null || true
+         "${DOTFILES_DIR}"/.config/mangobar/scripts/*.sh \
+         "${DOTFILES_DIR}"/.config/mangobar/scripts/*.py 2>/dev/null || true
 
 echo "Done! All dotfiles symlinked cleanly."

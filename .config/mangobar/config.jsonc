@@ -16,6 +16,7 @@
   ],
   "modules-right": [
     "tray",
+    "custom/agents",
     "network",
     "custom/bluetooth",
     "custom/mic",
@@ -44,6 +45,13 @@
   "tray": {
     "icon-size": 15,
     "spacing": 10
+  },
+  "custom/agents": {
+    "exec": "/home/rahul/.config/mangobar/scripts/agents-usage.py",
+    "interval": 900,
+    "signal": 4,
+    "on-click": "/home/rahul/.config/mangobar/scripts/agents-usage.py --panel",
+    "on-click-right": "/home/rahul/.config/mangobar/scripts/agents-usage.py --refresh"
   },
   "clock": {
     "format": "%H:%M",
