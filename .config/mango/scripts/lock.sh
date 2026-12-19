@@ -1,7 +1,18 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-if pgrep -x hyprlock >/dev/null; then
+# Lock screen via hyprlock (sync wallpaper first).
+# Usage:
+#   lock.sh           -> run hyprlock in foreground (interactive keybind)
+#   lock.sh --daemon  -> start hyprlock in background and return once active (for swayidle)
+
+LOCK_FILE="/tmp/mango-lock.lock"
+exec 9>"${LOCK_FILE}"
+if ! flock -n 9; then
+    exit 0
+fi
+
+if pgrep -x hyprlock >/dev/null 2>&1; then
     exit 0
 fi
 
@@ -21,6 +32,18 @@ if updated != text:
     cfg.write_text(updated, encoding="utf-8")
 PY
     fi
+fi
+
+if [[ "${1:-}" == "--daemon" ]]; then
+    # Detach hyprlock so swayidle -w never blocks and queues up repeat locks
+    nohup hyprlock >/dev/null 2>&1 </dev/null 9>&- &
+    # Give hyprlock a moment to grab the lock surface before suspend proceeds
+    for _ in 1 2 3 4 5; do
+        pgrep -x hyprlock >/dev/null 2>&1 && break
+        sleep 0.1
+    done
+    sleep 0.2
+    exit 0
 fi
 
 exec hyprlock

@@ -12,7 +12,7 @@ window {
 
 button {
     color: #e6e8f0;
-    background-color: #0f1014;
+    background-color: #110f14;
     border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: 14px;
     min-width: 120px;
@@ -29,15 +29,15 @@ button:focus,
 button:active,
 button:hover {
     outline-style: none;
-    background-color: #121e3c;
-    border-color: #3b1dc6;
+    background-color: #26183c;
+    border-color: #b23bc6;
     color: #ffffff;
 }
 
 #shutdown:focus,
 #shutdown:active,
 #shutdown:hover {
-    background-color: #42262e;
+    background-color: #43252e;
     border-color: #f7768e;
     color: #ffffff;
 }
